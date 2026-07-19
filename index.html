@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Maths Exam - Comparing and Ordering Decimals</title>
+    <!-- Tailwind CSS for high-fidelity responsive layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons for visual telemetry -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for professional mathematical readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
+
+    <header class="bg-slate-900 text-white shadow-md border-b-4 border-teal-500 py-4 px-6 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-500 text-slate-900 p-2 rounded-xl font-bold text-xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-calculator text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-md md:text-lg font-extrabold tracking-tight">GCSE Mathematics Test</h1>
+                    <p class="text-xs text-slate-400 font-medium">Topic: Comparing and Ordering Decimals (Foundation/Higher Crossover)</p>
+                </div>
+            </div>
+            
+            <!-- Live Info Telemetry -->
+            <div id="live-info-bar" class="flex items-center space-x-4 md:space-x-6">
+                <!-- Countdown Timer Display -->
+                <div id="timer-box" class="flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300">
+                    <i id="timer-icon" class="fa-regular fa-clock text-teal-400 text-lg"></i>
+                    <span id="timer-text" class="font-mono font-bold text-sm md:text-lg text-teal-400">10:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+        
+        <!-- Results Diagnostic Suite (Appears at top after final submission) -->
+        <section id="results-screen" class="hidden space-y-6">
+            <!-- Dynamic Diagnostic Report Certificate -->
+            <div class="bg-slate-900 rounded-3xl text-white shadow-xl border border-slate-800 overflow-hidden relative">
+                <div class="absolute -right-12 -top-12 text-slate-800 text-9xl opacity-20 pointer-events-none transform rotate-12">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                
+                <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                    <!-- Circular Scoring Graphic -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center text-center">
+                        <div class="relative w-36 h-36 flex items-center justify-center bg-slate-800 rounded-full border-4 border-teal-500 shadow-inner">
+                            <div class="text-center">
+                                <span id="final-marks-display" class="text-3xl md:text-4xl font-black text-teal-400">0/10</span>
+                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Marks Scored</p>
+                                <span id="final-percentage-display" class="text-[10px] font-bold text-white bg-slate-700 px-2 py-0.5 rounded-full mt-1.5 inline-block">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grade Boundaries Visual Outcome -->
+                    <div class="lg:col-span-5 space-y-2 text-center lg:text-left">
+                        <span class="text-[10px] font-extrabold tracking-widest text-teal-400 uppercase">Assessment Completed</span>
+                        <h2 class="text-xl md:text-2xl font-black text-white">Your Certificate of Outcome</h2>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mt-1">
+                            <div id="grade-badge" class="px-5 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black text-xl rounded-xl shadow-md border border-purple-500 flex items-center justify-center min-w-[100px] tracking-wide">
+                                GRADE U
+                            </div>
+                            <div class="text-xs text-slate-300 text-center sm:text-left">
+                                <p class="text-[10px] text-slate-400">Date: <span id="cert-exam-date">---</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Diagnostics Metrics Grid -->
+                    <div class="lg:col-span-3 bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2.5">
+                        <h4 class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Exam Statistics</h4>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Correct Qs</span>
+                                <span id="stat-correct-count" class="font-extrabold text-teal-400 text-xs">0 / 10</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Time Taken</span>
+                                <span id="stat-time-taken" class="font-extrabold text-amber-400 text-xs">0m 0s</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Place Value</span>
+                                <span id="stat-sub-pv" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Negatives</span>
+                                <span id="stat-sub-neg" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Diagnostic Written Report -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500"><i class="fa-solid fa-pen-nib text-sm"></i></span>
+                        <h3 class="font-black text-slate-800 uppercase tracking-tight text-xs">GCSE Examiner's Diagnostic Analysis</h3>
+                    </div>
+                    <span class="text-[9px] bg-slate-200 text-slate-600 px-2.5 py-1 rounded font-extrabold uppercase">Feedback Report</span>
+                </div>
+                
+                <div class="p-6 space-y-6">
+                    <div class="border-l-4 border-teal-500 pl-4 py-0.5">
+                        <h4 class="font-extrabold text-slate-800 text-sm">Examiner's Assessment Summary</h4>
+                        <p id="examiner-summary-text" class="text-slate-600 text-xs leading-relaxed mt-1">
+                            <!-- Dynamic text outcome -->
+                        </p>
+                    </div>
+
+                    <!-- Strengths and Weaknesses Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                            <h4 class="font-black text-emerald-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-emerald-100 text-emerald-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-check"></i></span>
+                                Core Strengths
+                            </h4>
+                            <ul id="examiner-strengths-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic strengths list -->
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                            <h4 class="font-black text-amber-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-amber-100 text-amber-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-exclamation"></i></span>
+                                Targets for Improvement
+                            </h4>
+                            <ul id="examiner-improvements-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic improvement list -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Retake Exam Button Area -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-xs text-teal-400">Need to improve your grade?</h4>
+                            <p class="text-[10px] text-slate-300 mt-0.5">You can immediately restart this GCSE assessment to correct misunderstandings and secure a Grade 9.</p>
+                        </div>
+                        <button id="retake-test-btn" class="bg-teal-500 hover:bg-teal-600 text-slate-900 font-extrabold text-xs px-4 py-2.5 rounded-xl transition duration-200 whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Restart Examination
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- LEFT COLUMN: Syllabus, Guidelines & Live Progress Map (Sticky Sidebar) -->
+            <aside class="lg:col-span-4 space-y-6 flex flex-col lg:sticky lg:top-24 h-fit">
+                
+                <!-- Exam Navigator Card -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Scroll Navigation Map</span>
+                        <span id="answered-badge" class="bg-indigo-50 text-indigo-700 text-xs px-2.5 py-1 rounded-full font-extrabold">0 / 10 Done</span>
+                    </div>
+
+                    <!-- Progress bar meter -->
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div id="exam-progress-bar" class="bg-teal-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Question Grid Map -->
+                    <div class="grid grid-cols-5 gap-2" id="navigator-grid">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+
+                    <!-- Navigator Legend -->
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-y-2 justify-between text-[10px] text-slate-500 font-bold">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unseen</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Flagged</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span> Complete</span>
+                    </div>
+                </section>
+
+                <!-- Grade Boundaries Info Box (Toggleable) -->
+                <section class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button id="toggle-boundaries-btn" class="w-full bg-slate-50 px-4 py-3 text-left font-black text-slate-700 flex justify-between items-center hover:bg-slate-100 transition">
+                        <span class="text-xs uppercase tracking-wider"><i class="fa-solid fa-circle-info mr-2 text-teal-600"></i>Official Grade Boundaries</span>
+                        <i id="boundaries-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs"></i>
+                    </button>
+                    <div id="boundaries-table" class="hidden p-4 bg-slate-50 grid grid-cols-5 gap-1.5 text-center text-[10px] font-bold border-t border-slate-100">
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&lt;15%<br><span class="text-xs font-black text-red-600">U</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">15-20%<br><span class="text-xs font-black text-orange-600">1</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">20-30%<br><span class="text-xs font-black text-amber-600">2</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">30-40%<br><span class="text-xs font-black text-yellow-600">3</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">40-50%<br><span class="text-xs font-black text-emerald-500">4</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">50-55%<br><span class="text-xs font-black text-emerald-600">5</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">55-65%<br><span class="text-xs font-black text-teal-600">6</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">65-75%<br><span class="text-xs font-black text-blue-600">7</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">75-80%<br><span class="text-xs font-black text-indigo-600">8</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&ge;80%<br><span class="text-xs font-black text-purple-700">9</span></div>
+                    </div>
+                </section>
+
+                <!-- Revision Guidelines & Strategy Tips -->
+                <section class="bg-slate-900 text-slate-300 rounded-2xl p-5 border border-slate-800 space-y-3">
+                    <h4 class="font-extrabold text-white text-xs uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-regular fa-lightbulb text-teal-400"></i>
+                        Examiner's Strategy Rules
+                    </h4>
+                    <ul class="text-[11px] space-y-2 list-none pl-0 text-slate-300 font-medium">
+                        <li class="flex items-start gap-2">
+                            <span class="text-teal-400 font-bold">1.</span>
+                            <span>Line up decimals by appending **placeholder zeros** at the end (e.g. comparing <code class="bg-slate-800 px-1 py-0.2 rounded text-teal-300 font-mono">0.3</code> and <code class="bg-slate-800 px-1 py-0.2 rounded text-teal-300 font-mono">0.25</code> is easier if written as <code class="bg-slate-800 px-1 py-0.2 rounded text-teal-300 font-mono">0.30</code> and <code class="bg-slate-800 px-1 py-0.2 rounded text-teal-300 font-mono">0.25</code>).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-teal-400 font-bold">2.</span>
+                            <span>For **negative decimals**, values closer to <code class="bg-slate-800 px-1 py-0.2 rounded text-teal-300 font-mono">0</code> are larger. Think of negative numbers as temperature metrics on a thermometer.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-teal-400 font-bold">3.</span>
+                            <span>Carefully distinguish between **ascending** (smallest to largest) and **descending** (largest to smallest) sequence flows.</span>
+                        </li>
+                    </ul>
+                </section>
+            </aside>
+
+            <!-- RIGHT COLUMN: Active Test Workspace displaying all questions on one page -->
+            <article class="lg:col-span-8 space-y-6">
+                
+                <!-- Dynamic Questions Container -->
+                <div id="questions-list-container" class="space-y-6">
+                    <!-- Loaded dynamically via JS so they sit sequentially down the page -->
+                </div>
+
+                <!-- Test Finalization Area -->
+                <div id="submit-action-banner" class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-100 p-6 rounded-2xl border border-slate-200">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-sm">Finished checking all questions?</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Double check flagged or skipped questions using the map on the left before submitting.</p>
+                    </div>
+                    <button id="submit-exam-btn" class="w-full sm:w-auto px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-emerald-600/15">
+                        <i class="fa-solid fa-paper-plane"></i> Finalize Paper & Grade
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-[10px]">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 font-medium">
+            <p>(c) STEMATRIX EDUCATION</p>
+        </div>
+    </footer>
+
+    <!-- Custom Diagnostic Dialogue Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl p-5 border border-slate-200 transform scale-95 transition-all duration-300 ease-out space-y-4" id="modal-content">
+            <div class="flex items-center space-x-3 text-amber-500">
+                <span class="text-2xl"><i class="fa-solid fa-circle-exclamation"></i></span>
+                <h3 id="modal-title" class="text-sm font-black text-slate-900">Confirm Submission</h3>
+            </div>
+            <p id="modal-message" class="text-xs text-slate-600 leading-relaxed">
+                You have remaining questions in your paper. Submitting now will finalize your scores.
+            </p>
+            <div class="flex justify-end space-x-2 pt-1">
+                <button id="modal-cancel-btn" class="px-3 py-2 text-slate-500 font-bold hover:bg-slate-100 rounded-lg text-xs transition">Cancel</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-emerald-600 text-white font-extrabold hover:bg-emerald-700 rounded-lg text-xs transition shadow-md shadow-emerald-600/10">Submit Paper</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real Past-Paper-style GCSE questions database focusing on Comparing & Ordering decimals.
+        // Each question is a single core choice representing exactly 1 mark on the examination paper.
+        const questions = [
+            {
+                id: 1,
+                topic: "Basic Place Value Comparison",
+                tag: "Ordering Decimals",
+                marks: 1,
+                text: "Write these decimals in order of size. Start with the <strong>smallest</strong> value:<br><span class='text-teal-600 font-bold block my-2 text-center text-lg md:text-xl'>0.42, &nbsp; 0.4, &nbsp; 0.042, &nbsp; 0.402, &nbsp; 0.44</span>",
+                options: [
+                    { key: "A", val: "0.042, &nbsp; 0.4, &nbsp; 0.402, &nbsp; 0.42, &nbsp; 0.44" },
+                    { key: "B", val: "0.4, &nbsp; 0.042, &nbsp; 0.402, &nbsp; 0.42, &nbsp; 0.44" },
+                    { key: "C", val: "0.042, &nbsp; 0.4, &nbsp; 0.42, &nbsp; 0.402, &nbsp; 0.44" },
+                    { key: "D", val: "0.44, &nbsp; 0.42, &nbsp; 0.402, &nbsp; 0.4, &nbsp; 0.042" }
+                ],
+                correct: "A",
+                tip: "Make all numbers the same length by adding trailing zeros (0.4 becomes 0.400). Comparing 42, 400, 402, 420, and 440 thousandths makes the order transparent and avoids the trap of thinking 0.042 is larger than 0.4."
+            },
+            {
+                id: 2,
+                topic: "Mathematical Inequality Notation",
+                tag: "Inequality Symbols",
+                marks: 1,
+                text: "Identify which of the following mathematical inequality statements is <strong>correct</strong>:",
+                options: [
+                    { key: "A", val: "0.09 &gt; 0.1" },
+                    { key: "B", val: "0.35 &lt; 0.305" },
+                    { key: "C", val: "0.078 &lt; 0.08" },
+                    { key: "D", val: "1.205 &gt; 1.25" }
+                ],
+                correct: "C",
+                tip: "Compare column by column from left to right. In the tenths place, both 0.078 and 0.08 have 0. In the hundredths place, 0.08 has an 8, while 0.078 has a 7. Since 8 > 7, 0.08 is greater than 0.078 (meaning 0.078 < 0.08)."
+            },
+            {
+                id: 3,
+                topic: "Descending Order Sequences",
+                tag: "Descending Order",
+                marks: 1,
+                text: "Arrange these decimals in <strong>descending order</strong> (from largest to smallest):<br><span class='text-teal-600 font-bold block my-2 text-center text-lg md:text-xl'>2.3, &nbsp; 2.03, &nbsp; 2.33, &nbsp; 2.303</span>",
+                options: [
+                    { key: "A", val: "2.33, &nbsp; 2.303, &nbsp; 2.3, &nbsp; 2.03" },
+                    { key: "B", val: "2.33, &nbsp; 2.3, &nbsp; 2.303, &nbsp; 2.03" },
+                    { key: "C", val: "2.03, &nbsp; 2.3, &nbsp; 2.303, &nbsp; 2.33" },
+                    { key: "D", val: "2.33, &nbsp; 2.303, &nbsp; 2.03, &nbsp; 2.3" }
+                ],
+                correct: "A",
+                tip: "Equalise decimal places: 2.300, 2.030, 2.330, and 2.303. Order them from highest to lowest: 2.330 (2.33) -> 2.303 -> 2.300 (2.3) -> 2.030 (2.03)."
+            },
+            {
+                id: 4,
+                topic: "Negative Decimals On Number Lines",
+                tag: "Negative Numbers",
+                marks: 1,
+                text: "Order these negative numbers starting with the <strong>smallest</strong> (most negative value):<br><span class='text-teal-600 font-bold block my-2 text-center text-lg md:text-xl'>-0.5, &nbsp; -0.05, &nbsp; -0.55, &nbsp; -0.15</span>",
+                options: [
+                    { key: "A", val: "-0.05, &nbsp; -0.15, &nbsp; -0.5, &nbsp; -0.55" },
+                    { key: "B", val: "-0.55, &nbsp; -0.5, &nbsp; -0.15, &nbsp; -0.05" },
+                    { key: "C", val: "-0.55, &nbsp; -0.15, &nbsp; -0.5, &nbsp; -0.05" },
+                    { key: "D", val: "-0.5, &nbsp; -0.55, &nbsp; -0.15, &nbsp; -0.05" }
+                ],
+                correct: "B",
+                tip: "Think of negative decimals as temperatures. -0.55°C is colder (smaller) than -0.5°C, and -0.05°C is the warmest (largest) temperature among these. On a number line, -0.55 lies furthest to the left."
+            },
+            {
+                id: 5,
+                topic: "Contextual Applied Sprint Times",
+                tag: "Real-world Maths",
+                marks: 1,
+                text: "Four runners completed a 100m sprint. Their exact times (in seconds) are listed:<br><ul class='list-none mt-2 text-center text-slate-700 font-bold space-y-1 text-xs md:text-sm'><li>🏃‍♀️ Jessica: <strong>11.45s</strong></li><li>🏃‍♀️ Maya: <strong>11.4s</strong></li><li>🏃‍♀️ Sarah: <strong>11.04s</strong></li><li>🏃‍♀️ Chloe: <strong>11.405s</strong></li></ul><br>Select the athlete who won the race:",
+                options: [
+                    { key: "A", val: "Jessica" },
+                    { key: "B", val: "Maya" },
+                    { key: "C", val: "Sarah" },
+                    { key: "D", val: "Chloe" }
+                ],
+                correct: "C",
+                tip: "In physical sprint races, the individual with the smallest numerical time duration is the fastest (winner). Comparing the values: 11.04s < 11.4s < 11.405s < 11.45s, meaning Sarah won."
+            },
+            {
+                id: 6,
+                topic: "Missing Digits & Inequalities",
+                tag: "Missing Numbers",
+                marks: 1,
+                text: "Find the missing digit <code class='bg-slate-100 text-teal-600 px-1 py-0.5 rounded'>d</code> that makes this mathematical statement correct:<br><span class='text-teal-600 font-bold block my-2 text-center text-lg md:text-xl'>0.73 &lt; 0.7d4 &lt; 0.75</span><br>and where <code class='bg-slate-100 text-teal-600 px-1 py-0.5 rounded'>d</code> is an <strong>odd number</strong>.",
+                options: [
+                    { key: "A", val: "d = 1" },
+                    { key: "B", val: "d = 3" },
+                    { key: "C", val: "d = 5" },
+                    { key: "D", val: "d = 7" }
+                ],
+                correct: "B",
+                tip: "Substitute the options into 0.7d4. If d=3, we obtain 0.734. Padding our comparative bounds to 3 decimal places gives: 0.730 < 0.734 < 0.750, which is perfectly correct."
+            },
+            {
+                id: 7,
+                topic: "Halfway Midpoints",
+                tag: "Midpoints",
+                marks: 1,
+                text: "Calculate which of these decimals lies <strong>exactly halfway</strong> between <code class='bg-slate-100 text-teal-600 px-1 py-0.5 rounded'>0.8</code> and <code class='bg-slate-100 text-teal-600 px-1.5 py-0.5 rounded'>0.83</code>:",
+                options: [
+                    { key: "A", val: "0.81" },
+                    { key: "B", val: "0.815" },
+                    { key: "C", val: "0.82" },
+                    { key: "D", val: "0.825" }
+                ],
+                correct: "B",
+                tip: "To find the exact midpoint, add the bounds together and divide the sum by 2: (0.8 + 0.83) / 2 = 1.63 / 2 = 0.815. Alternatively, pad to thousandths: halfway between 0.800 and 0.830 is 0.815."
+            },
+            {
+                id: 8,
+                topic: "Sorting Absolute Weights",
+                tag: "Applied Weight",
+                marks: 1,
+                text: "Four parcels have weights of <code class='bg-slate-100 text-slate-800 px-1 py-0.5 rounded font-mono'>0.65 kg</code>, <code class='bg-slate-100 text-slate-800 px-1 py-0.5 rounded font-mono'>0.605 kg</code>, <code class='bg-slate-100 text-slate-800 px-1 py-0.5 rounded font-mono'>0.065 kg</code>, and <code class='bg-slate-100 text-slate-800 px-1 py-0.5 rounded font-mono'>0.6 kg</code>. Arrange them starting with the <strong>heaviest</strong>:",
+                options: [
+                    { key: "A", val: "0.65 kg, &nbsp; 0.605 kg, &nbsp; 0.6 kg, &nbsp; 0.065 kg" },
+                    { key: "B", val: "0.65 kg, &nbsp; 0.6 kg, &nbsp; 0.605 kg, &nbsp; 0.065 kg" },
+                    { key: "C", val: "0.605 kg, &nbsp; 0.65 kg, &nbsp; 0.6 kg, &nbsp; 0.065 kg" },
+                    { key: "D", val: "0.065 kg, &nbsp; 0.6 kg, &nbsp; 0.605 kg, &nbsp; 0.65 kg" }
+                ],
+                correct: "A",
+                tip: "Aligning decimals to 3 decimal places gives: 0.650 kg, 0.605 kg, 0.065 kg, and 0.600 kg. Sorting from largest to smallest yields: 0.650 kg > 0.605 kg > 0.600 kg > 0.065 kg."
+            },
+            {
+                id: 9,
+                topic: "Intermediate Decimal Limits",
+                tag: "Intermediate Decimals",
+                marks: 1,
+                text: "Select a decimal value that is <strong>greater</strong> than <code class='bg-slate-100 text-teal-600 px-1.5 py-0.5 rounded'>0.045</code> but <strong>less</strong> than <code class='bg-slate-100 text-teal-600 px-1.5 py-0.5 rounded'>0.05</code>:",
+                options: [
+                    { key: "A", val: "0.0409" },
+                    { key: "B", val: "0.051" },
+                    { key: "C", val: "0.049" },
+                    { key: "D", val: "0.04" }
+                ],
+                correct: "C",
+                tip: "Add helper zeros: we want a value between 0.0450 and 0.0500. Option C, 0.0490, sits perfectly inside this range."
+            },
+            {
+                id: 10,
+                topic: "Comparing Negative Boundaries",
+                tag: "Negatives",
+                marks: 1,
+                text: "Determine the correct comparison symbol to place in the empty box to make this mathematical statement true:<br><span class='text-teal-600 font-bold block my-2 text-center text-lg md:text-xl'>-3.25 &nbsp; [ &nbsp; ? &nbsp; ] &nbsp; -3.3</span>",
+                options: [
+                    { key: "A", val: "&lt; (is less than)" },
+                    { key: "B", val: "&gt; (is greater than)" },
+                    { key: "C", val: "= (is equal to)" },
+                    { key: "D", val: "&le; (is less than or equal to)" }
+                ],
+                correct: "B",
+                tip: "When dealing with negative coordinates, numbers closer to 0 are larger. Since -3.25 is closer to zero than -3.30, -3.25 is greater than -3.3 (-3.25 > -3.3)."
+            }
+        ];
+
+        let answers = Array(questions.length).fill(null);
+        let flaggedQuestions = Array(questions.length).fill(false);
+        let timeRemaining = 600; // 10 minutes in seconds
+        let timerInterval = null;
+        let examStartTime = null;
+        let examEndTime = null;
+        let hasSubmitted = false;
+
+        // Custom modal variables
+        let confirmActionCallback = null;
+
+        // DOM elements binding
+        const timerText = document.getElementById("timer-text");
+        const timerBox = document.getElementById("timer-box");
+        const timerIcon = document.getElementById("timer-icon");
+        
+        // Screens controls
+        const questionsListContainer = document.getElementById("questions-list-container");
+        const resultsScreen = document.getElementById("results-screen");
+        const submitActionBanner = document.getElementById("submit-action-banner");
+
+        // Action elements
+        const submitExamBtn = document.getElementById("submit-exam-btn");
+        const retakeTestBtn = document.getElementById("retake-test-btn");
+        const toggleBoundariesBtn = document.getElementById("toggle-boundaries-btn");
+        const boundariesTable = document.getElementById("boundaries-table");
+        const boundariesIcon = document.getElementById("boundaries-icon");
+
+        // Navigator and progress
+        const navigatorGrid = document.getElementById("navigator-grid");
+        const examProgressBar = document.getElementById("exam-progress-bar");
+        const answeredBadge = document.getElementById("answered-badge");
+
+        // Custom confirmation dialogue components
+        const confirmationModal = document.getElementById("confirmation-modal");
+        const modalCancelBtn = document.getElementById("modal-cancel-btn");
+        const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+        const modalTitle = document.getElementById("modal-title");
+        const modalMessage = document.getElementById("modal-message");
+
+        // Grade boundaries drawer toggle
+        toggleBoundariesBtn.addEventListener("click", () => {
+            boundariesTable.classList.toggle("hidden");
+            boundariesIcon.className = boundariesTable.classList.contains("hidden") 
+                ? "fa-solid fa-chevron-down text-slate-500 text-xs" 
+                : "fa-solid fa-chevron-up text-slate-500 text-xs";
+        });
+
+        // Initialize exam immediately on page load
+        window.addEventListener("DOMContentLoaded", () => {
+            initExam();
+        });
+
+        function initExam() {
+            examStartTime = new Date();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+        }
+
+        function initializeNavigator() {
+            navigatorGrid.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.id = `nav-btn-${idx}`;
+                btn.className = "w-full py-2 rounded-lg font-black text-xs transition-all border shadow-sm flex flex-col items-center justify-center relative";
+                btn.innerHTML = `<span>Q${q.id}</span>`;
+                
+                // Clicking on navigator item scrolls smoothly to the corresponding question card
+                btn.addEventListener("click", () => {
+                    const card = document.getElementById(`question-card-${idx}`);
+                    if (card) {
+                        const offset = 100; // Leave space for sticky header
+                        const elementPosition = card.getBoundingClientRect().top + window.scrollY;
+                        window.scrollTo({
+                            top: elementPosition - offset,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+                navigatorGrid.appendChild(btn);
+            });
+            updateNavigatorStyles();
+        }
+
+        function renderAllQuestions() {
+            questionsListContainer.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const card = document.createElement("div");
+                card.id = `question-card-${idx}`;
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300";
+
+                card.innerHTML = `
+                    <!-- Header -->
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-slate-800 text-white font-black text-xs px-2.5 py-1 rounded-lg">QUESTION ${q.id} OF 10</span>
+                            <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">${q.tag}</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">1 Mark Total</span>
+                            <button onclick="toggleFlag(${idx})" class="text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-1.5 text-xs font-bold">
+                                <i class="${flaggedQuestions[idx] ? 'fa-solid text-amber-500' : 'fa-regular'} fa-flag text-xs" id="flag-icon-${idx}"></i> 
+                                <span id="flag-text-${idx}" class="${flaggedQuestions[idx] ? 'text-amber-500' : ''}">${flaggedQuestions[idx] ? 'Flagged' : 'Flag Question'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Question Prompt Content -->
+                    <div class="p-6 md:p-8 space-y-6">
+                        
+                        <div class="space-y-3">
+                            <h3 class="text-base md:text-lg font-extrabold text-slate-900 leading-snug">
+                                ${q.text}
+                            </h3>
+                        </div>
+
+                        <!-- Multiple Choice Options Container -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-container-${idx}">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Examiner Tip / Worked Solution Box (Visible only after submission) -->
+                        <div id="worked-solution-${idx}" class="hidden bg-indigo-50/50 rounded-xl p-4 border border-indigo-100/60 flex gap-2.5 text-xs text-slate-700 font-medium">
+                            <span class="text-indigo-600 text-lg"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <div>
+                                <h5 class="font-bold text-indigo-900 uppercase tracking-wide mb-0.5 text-[10px]">Examiner Strategy & Worked Solution:</h5>
+                                <p class="leading-relaxed">${q.tip}</p>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+
+                questionsListContainer.appendChild(card);
+                renderQuestionOptions(idx);
+            });
+
+            updateGlobalProgress();
+        }
+
+        function renderQuestionOptions(idx) {
+            const q = questions[idx];
+            const chosenAnswer = answers[idx];
+
+            const optionsContainer = document.getElementById(`options-container-${idx}`);
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach(opt => {
+                const isSelected = chosenAnswer === opt.key;
+                const button = document.createElement("button");
+                button.type = "button";
+                button.disabled = hasSubmitted;
+                
+                let baseStyle = "w-full text-left p-3.5 rounded-xl border-2 transition-all flex items-center space-x-3 shadow-sm ";
+                let indicatorStyle = "flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-black text-xs ";
+
+                if (hasSubmitted) {
+                    const isCorrect = opt.key === q.correct;
+                    if (isCorrect) {
+                        baseStyle += "border-emerald-500 bg-emerald-50 text-slate-900 font-bold ";
+                        indicatorStyle += "bg-emerald-500 text-white ";
+                    } else if (isSelected) {
+                        baseStyle += "border-red-500 bg-red-50 text-slate-900 ";
+                        indicatorStyle += "bg-red-500 text-white ";
+                    } else {
+                        baseStyle += "border-slate-100 bg-white text-slate-400 ";
+                        indicatorStyle += "bg-slate-50 text-slate-300 ";
+                    }
+                } else {
+                    if (isSelected) {
+                        baseStyle += "border-teal-500 bg-teal-50/50 text-slate-900 font-bold ";
+                        indicatorStyle += "bg-teal-500 text-white ";
+                    } else {
+                        baseStyle += "border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 ";
+                        indicatorStyle += "bg-slate-100 text-slate-500 ";
+                    }
+                }
+
+                button.className = baseStyle;
+                button.innerHTML = `
+                    <span class="${indicatorStyle}">${opt.key}</span>
+                    <span class="text-xs font-semibold leading-relaxed">${opt.val}</span>
+                `;
+                
+                if (!hasSubmitted) {
+                    button.addEventListener("click", () => selectOption(idx, opt.key));
+                }
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectOption(questionIdx, key) {
+            answers[questionIdx] = key;
+            renderQuestionOptions(questionIdx);
+            updateNavigatorStyles();
+            updateGlobalProgress();
+        }
+
+        function toggleFlag(questionIdx) {
+            if (hasSubmitted) return;
+            flaggedQuestions[questionIdx] = !flaggedQuestions[questionIdx];
+            
+            const flagIcon = document.getElementById(`flag-icon-${questionIdx}`);
+            const flagText = document.getElementById(`flag-text-${questionIdx}`);
+
+            if (flaggedQuestions[questionIdx]) {
+                flagIcon.className = "fa-solid fa-flag text-amber-500 text-xs";
+                flagText.textContent = "Flagged";
+                flagText.className = "text-amber-500 font-bold text-xs";
+            } else {
+                flagIcon.className = "fa-regular fa-flag text-slate-400 text-xs";
+                flagText.textContent = "Flag Question";
+                flagText.className = "text-slate-400 font-bold text-xs";
+            }
+            updateNavigatorStyles();
+        }
+
+        function updateNavigatorStyles() {
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const answer = answers[idx];
+                const isFlagged = flaggedQuestions[idx];
+
+                let btnClass = "w-full py-2.5 rounded-xl font-extrabold text-xs transition-all border flex flex-col items-center justify-center ";
+
+                if (isFlagged) {
+                    btnClass += "bg-amber-400 border-amber-500 text-slate-900";
+                } else if (answer !== null) {
+                    btnClass += "bg-indigo-600 border-indigo-700 text-white";
+                } else {
+                    btnClass += "bg-white border-slate-200 hover:border-slate-300 text-slate-700";
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        function updateGlobalProgress() {
+            let completed = 0;
+            answers.forEach(ans => {
+                if (ans !== null) {
+                    completed++;
+                }
+            });
+
+            answeredBadge.textContent = `${completed} / ${questions.length} Finished`;
+            const percentageProgress = (completed / questions.length) * 100;
+            examProgressBar.style.width = `${percentageProgress}%`;
+        }
+
+        function startCountdown() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                
+                timerText.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 60) {
+                    timerBox.className = "flex items-center space-x-2 bg-red-100 px-4 py-2 rounded-xl border border-red-300 animate-pulse";
+                    timerText.className = "font-mono font-bold text-sm md:text-lg text-red-600";
+                    timerIcon.className = "fa-solid fa-triangle-exclamation text-red-600 text-sm md:text-lg animate-bounce";
+                } else if (timeRemaining <= 180) { 
+                    timerBox.className = "flex items-center space-x-2 bg-amber-50 px-4 py-2 rounded-xl border border-amber-300";
+                    timerText.className = "font-mono font-bold text-sm md:text-lg text-amber-600";
+                    timerIcon.className = "fa-solid fa-hourglass-half text-amber-500 text-sm md:text-lg";
+                }
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitExam();
+                }
+            }, 1000);
+        }
+
+        function autoSubmitExam() {
+            confirmationModal.classList.add("hidden");
+            calculateGradesAndDisplay();
+        }
+
+        submitExamBtn.addEventListener("click", () => {
+            let unansweredCount = 0;
+            answers.forEach(ans => {
+                if (ans === null) {
+                    unansweredCount++;
+                }
+            });
+
+            if (unansweredCount > 0) {
+                showModal(
+                    "Uncompleted Questions Detected",
+                    `You have left <strong>${unansweredCount} questions</strong> blank. If you submit now, these unanswered sections will receive zero marks. Are you sure you wish to submit?`,
+                    () => {
+                        calculateGradesAndDisplay();
+                    }
+                );
+            } else {
+                showModal(
+                    "Submit Examination Paper",
+                    "Are you absolutely sure you want to finalize and submit your test paper? You will not be able to change your selections after this action.",
+                    () => {
+                        calculateGradesAndDisplay();
+                    }
+                );
+            }
+        });
+
+        function showModal(title, message, confirmCallback) {
+            modalTitle.innerHTML = title;
+            modalMessage.innerHTML = message;
+            confirmActionCallback = confirmCallback;
+            
+            confirmationModal.classList.remove("hidden");
+            const modalContent = document.getElementById("modal-content");
+            modalContent.classList.remove("scale-95");
+            modalContent.classList.add("scale-100");
+        }
+
+        modalCancelBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+            confirmActionCallback = null;
+        });
+
+        modalConfirmBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+            if (confirmActionCallback) {
+                confirmActionCallback();
+            }
+        });
+
+        function calculateGradesAndDisplay() {
+            clearInterval(timerInterval);
+            examEndTime = new Date();
+            hasSubmitted = true;
+            
+            let totalMarksEarned = 0;
+            let questionsCorrectCount = 0;
+
+            const subtopics = {
+                basicOrdering: { earned: 0, max: 0 },   
+                inequalities: { earned: 0, max: 0 },    
+                negatives: { earned: 0, max: 0 },       
+                contextual: { earned: 0, max: 0 },      
+                intervals: { earned: 0, max: 0 }        
+            };
+
+            const mapQuestionToSubtopics = (qId) => {
+                const maps = [];
+                if ([1, 3, 8].includes(qId)) maps.push("basicOrdering");
+                if ([2, 10].includes(qId)) maps.push("inequalities");
+                if ([4, 10].includes(qId)) maps.push("negatives");
+                if ([5, 8].includes(qId)) maps.push("contextual");
+                if ([6, 7, 9].includes(qId)) maps.push("intervals");
+                return maps;
+            };
+
+            questions.forEach((q, idx) => {
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                if (isCorrect) {
+                    totalMarksEarned += 1;
+                    questionsCorrectCount++;
+                }
+
+                const qSubtopics = mapQuestionToSubtopics(q.id);
+                qSubtopics.forEach(sub => {
+                    if (isCorrect) {
+                        subtopics[sub].earned += 1;
+                    }
+                    subtopics[sub].max += 1; 
+                });
+            });
+
+            const totalMaxMarks = questions.length;
+            const percentage = Math.round((totalMarksEarned / totalMaxMarks) * 100);
+            const performanceDetails = mapPercentageToGrade(percentage);
+
+            const timeDiffSecs = Math.round((examEndTime - examStartTime) / 1000);
+            const minutesTaken = Math.floor(timeDiffSecs / 60);
+            const secondsTaken = timeDiffSecs % 60;
+            const timeTakenStr = `${minutesTaken}m ${secondsTaken}s`;
+
+            // Display results details
+            document.getElementById("final-marks-display").textContent = `${totalMarksEarned}/${totalMaxMarks}`;
+            document.getElementById("final-percentage-display").textContent = `${percentage}%`;
+            
+            const gradeBadge = document.getElementById("grade-badge");
+            gradeBadge.textContent = `GRADE ${performanceDetails.grade}`;
+            gradeBadge.className = `px-5 py-1.5 bg-gradient-to-r ${performanceDetails.badgeClass} text-white font-black text-xl rounded-xl shadow-md flex items-center justify-center min-w-[100px] tracking-wide border`;
+
+            document.getElementById("cert-exam-date").textContent = new Date().toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById("stat-correct-count").textContent = `${questionsCorrectCount} / ${questions.length}`;
+            document.getElementById("stat-time-taken").textContent = timeTakenStr;
+
+            const basicOrderPct = subtopics.basicOrdering.max > 0 ? Math.round((subtopics.basicOrdering.earned / subtopics.basicOrdering.max) * 100) : 0;
+            const negPct = subtopics.negatives.max > 0 ? Math.round((subtopics.negatives.earned / subtopics.negatives.max) * 100) : 0;
+            document.getElementById("stat-sub-pv").textContent = `${basicOrderPct}%`;
+            document.getElementById("stat-sub-neg").textContent = `${negPct}%`;
+
+            // Compile qualitative feedback
+            compileExaminerReport(percentage, performanceDetails.grade, subtopics);
+
+            // Hide action submit bar and swap interface configurations
+            submitActionBanner.classList.add("hidden");
+            resultsScreen.classList.remove("hidden");
+
+            // Redraw options inside the inline questions list to show correct/incorrect markers and worked solutions
+            questions.forEach((_, idx) => {
+                renderQuestionOptions(idx);
+                document.getElementById(`worked-solution-${idx}`).classList.remove("hidden");
+            });
+
+            // Adjust navigation grid visual items
+            updateNavigatorStylesForResults();
+
+            // Auto scroll to results overview card smoothly
+            resultsScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function mapPercentageToGrade(percentage) {
+            if (percentage < 15) {
+                return { grade: "U", badgeClass: "from-red-600 to-red-800 border-red-500" };
+            } else if (percentage < 20) {
+                return { grade: "1", badgeClass: "from-orange-500 to-orange-700 border-orange-400" };
+            } else if (percentage < 30) {
+                return { grade: "2", badgeClass: "from-amber-500 to-amber-700 border-amber-400" };
+            } else if (percentage < 40) {
+                return { grade: "3", badgeClass: "from-yellow-500 to-yellow-600 border-yellow-400 text-slate-900" };
+            } else if (percentage < 50) {
+                return { grade: "4", badgeClass: "from-emerald-500 to-emerald-700 border-emerald-400" };
+            } else if (percentage < 55) {
+                return { grade: "5", badgeClass: "from-emerald-600 to-teal-600 border-emerald-500" };
+            } else if (percentage < 65) {
+                return { grade: "6", badgeClass: "from-teal-500 to-teal-700 border-teal-400" };
+            } else if (percentage < 75) {
+                return { grade: "7", badgeClass: "from-blue-500 to-blue-700 border-blue-400" };
+            } else if (percentage < 80) {
+                return { grade: "8", badgeClass: "from-indigo-600 to-indigo-800 border-indigo-500" };
+            } else {
+                return { grade: "9", badgeClass: "from-purple-600 to-indigo-700 border-purple-500 shadow-purple-500/20" };
+            }
+        }
+
+        function compileExaminerReport(percentage, grade, subtopics) {
+            const summaryTextElement = document.getElementById("examiner-summary-text");
+            const strengthsList = document.getElementById("examiner-strengths-list");
+            const improvementsList = document.getElementById("examiner-improvements-list");
+
+            strengthsList.innerHTML = "";
+            improvementsList.innerHTML = "";
+
+            let summary = "";
+            let strengths = [];
+            let improvements = [];
+
+            if (grade === "9") {
+                summary = `An absolute masterclass in decimal structure! Scoring ${percentage}% places you in the highest bracket of mathematical competence. You demonstrated consistent conceptual mastery of positive and negative spaces, fractional boundaries, and applied units.`;
+            } else if (["8", "7"].includes(grade)) {
+                summary = `An outstanding, high-tier performance. Achieving a Grade ${grade} indicates exceptional security when working with decimal spaces. You navigated complex scales and multi-variable sprint times with high competence. Reviewing minor boundary cases will lock in a secure Grade 9 in the future.`;
+            } else if (["6", "5"].includes(grade)) {
+                summary = `A highly competent solid pass. Achieving a Grade ${grade} showcases strong fundamental awareness of standard decimals, though negative boundaries and decimal place values of differing string lengths generated localized confusion. Practice with systematic layout alignments will secure direct pathways into the highest grades.`;
+            } else if (grade === "4") {
+                summary = `You have achieved a Grade 4 pass, signifying secure standard knowledge of basic decimal comparison. However, the diagnostic report highlights structural gaps when translating computational processes to abstract mathematical rules. Aligning these rules with your computations is your quickest path to progress.`;
+            } else if (["3", "2", "1"].includes(grade)) {
+                summary = `Your performance shows emerging capability but points to fundamental misconceptions surrounding place value metrics. Mismatched string lengths and negative coordinates presented consistent challenges. Systematically practicing with placeholder zeros will significantly improve your baseline score.`;
+            } else {
+                summary = `Your results indicate that you found this assessment highly challenging. The core concepts of comparing and ordering decimals require extensive review. Focus on drawing visual number lines and practicing the columns strategy before attempting complex past papers again.`;
+            }
+
+            const basicOrderPct = subtopics.basicOrdering.max > 0 ? (subtopics.basicOrdering.earned / subtopics.basicOrdering.max) * 100 : 0;
+            const inequalitiesPct = subtopics.inequalities.max > 0 ? (subtopics.inequalities.earned / subtopics.inequalities.max) * 100 : 0;
+            const negativesPct = subtopics.negatives.max > 0 ? (subtopics.negatives.earned / subtopics.negatives.max) * 100 : 0;
+            const contextualPct = subtopics.contextual.max > 0 ? (subtopics.contextual.earned / subtopics.contextual.max) * 100 : 0;
+            const intervalsPct = subtopics.intervals.max > 0 ? (subtopics.intervals.earned / subtopics.intervals.max) * 100 : 0;
+
+            if (basicOrderPct >= 75) {
+                strengths.push("<strong>Placeholder Zero Competence:</strong> You confidently padded numbers (e.g., 0.4 as 0.400) to isolate size parameters correctly.");
+            }
+            if (inequalitiesPct >= 75) {
+                strengths.push("<strong>Inequality Symbol Mastery:</strong> You applied math notation symbols (&lt;, &gt;) correctly across diverse comparisons.");
+            }
+            if (negativesPct >= 75) {
+                strengths.push("<strong>Negative Coordinates:</strong> You demonstrated excellent competence comparing numbers beneath zero on a thermometer scale.");
+            }
+            if (contextualPct >= 75) {
+                strengths.push("<strong>Real-world Applied Maths:</strong> You accurately extracted decimal information from word problems containing athletic times and parcel weights.");
+            }
+
+            if (strengths.length === 0) {
+                strengths.push("<strong>Active Attempt:</strong> You worked through all elements under active time pressure. Practice under standard GCSE constraints builds essential exam confidence.");
+            }
+
+            if (basicOrderPct < 75) {
+                improvements.push("<strong>Mismatched String Alignment:</strong> Practice adding placeholder zeros to prevent treating longer decimal strings as larger numbers (remember 0.3 > 0.28 because 0.30 > 0.28).");
+            }
+            if (inequalitiesPct < 75) {
+                improvements.push("<strong>Inequality Symbol Syntax:</strong> Review mathematical directions. Remember that 'pointing' to the smaller number validates 'is less than' (&lt;) parameters.");
+            }
+            if (negativesPct < 75) {
+                improvements.push("<strong>Negative Scales:</strong> Practice drawing physical negative number lines. Remember that larger absolute digits represent colder (smaller) values.");
+            }
+            if (intervalsPct < 75) {
+                improvements.push("<strong>Midpoint Calculations:</strong> Add decimal limits together and divide by 2 to compute exact midpoints systematically.");
+            }
+
+            if (improvements.length === 0) {
+                improvements.push("<strong>No weaknesses identified:</strong> Excellent diagnostic performance. Move on to challenging algebraic comparisons, limits, and absolute error bounds.");
+            }
+
+            summaryTextElement.innerHTML = summary;
+            strengths.forEach(s => {
+                const li = document.createElement("li");
+                li.innerHTML = s;
+                strengthsList.appendChild(li);
+            });
+            improvements.forEach(i => {
+                const li = document.createElement("li");
+                li.innerHTML = i;
+                improvementsList.appendChild(li);
+            });
+        }
+
+        function updateNavigatorStylesForResults() {
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                let btnClass = "w-full py-2 rounded-xl font-extrabold text-[10px] transition-all border flex flex-col items-center justify-center gap-0.5 ";
+
+                if (isCorrect) {
+                    btnClass += "bg-emerald-500 border-emerald-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-check"></i> Correct</span>`;
+                } else {
+                    btnClass += "bg-red-500 border-red-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-xmark"></i> Wrong</span>`;
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        // Reset and retake exam framework state
+        retakeTestBtn.addEventListener("click", () => {
+            answers = Array(questions.length).fill(null);
+            flaggedQuestions = Array(questions.length).fill(false);
+            timeRemaining = 600;
+            hasSubmitted = false;
+
+            resultsScreen.classList.add("hidden");
+            submitActionBanner.classList.remove("hidden");
+
+            timerBox.className = "flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300";
+            timerText.className = "font-mono font-bold text-sm md:text-lg text-teal-400";
+            timerIcon.className = "fa-regular fa-clock text-teal-400 text-sm md:text-lg";
+
+            examStartTime = new Date();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+
+            // Scroll smoothly to top of active workspaces
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+    </script>
+</body>
+</html>
